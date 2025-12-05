@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Investigação Digital Profissional | OSINT</title>
+  <meta name="description" content="Investigação digital profissional para golpes, perfis falsos, números suspeitos e anúncios duvidosos. Relatórios sigilosos e objetivos, entregues em poucas horas.">
+  <style>
+    :root {
+      --azul-petroleo: #0A2A43;
+      --ciano: #00E0FF;
+      --cinza-aco: #7A7F87;
+      --branco: #FFFFFF;
+      --preto: #0C0C0C;
+      --danger: #FF4C4C;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #102b46 0, #050b11 45%, #020408 100%);
+      color: var(--branco);
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-text span:first-child {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .logo-text span:last-child {
+      font-size: 12px;
+      color: var(--cinza-aco);
+    }
+
+    .header-cta a {
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--ciano), #34f5ff);
+      color: #04131f;
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(0, 224, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-cta a span.icon {
+      font-size: 16px;
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2.2fr);
+      gap: 32px;
+      align-items: center;
+      padding: 24px 0 32px;
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--ciano);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(26px, 4vw, 34px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span.highlight {
+      color: var(--ciano);
+    }
+
+    .hero-sub {
+      color: var(--cinza-aco);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .badge {
+      font-size: 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(4, 17, 30, 0.8);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--ciano);
+      box-shadow: 0 0 6px rgba(0,224,255,0.8);
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--ciano), #48f7ff);
+      color: #04131f;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(0, 224, 255, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary .icon {
+      font-size: 16px;
+    }
+
+    .btn-secondary {
+      padding: 13px 16px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--branco);
+      font-weight: 500;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: var(--cinza-aco);
+    }
+
+    .hero-note span {
+      color: var(--ciano);
+      font-weight: 600;
+    }
+
+    .hero-card {
+      border-radius: 16px;
+      background: radial-gradient(circle at top, #12385b 0, #05131f 55%, #020509 100%);
+      padding: 18px 16px 20px;
+      border: 1px solid rgba(0, 224, 255, 0.15);
+      box-shadow: 0 0 24px rgba(0,0,0,0.7);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--ciano);
+      margin-bottom: 10px;
+    }
+
+    .hero-card-main {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-card-sub {
+      font-size: 12px;
+      color: var(--cinza-aco);
+      margin-bottom: 12px;
+    }
+
+    .hero-list {
+      list-style: none;
+      font-size: 12px;
+      color: var(--branco);
+      margin-bottom: 10px;
+    }
+
+    .hero-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .hero-list li::before {
+      content: "▹";
+      color: var(--ciano);
+      margin-top: 1px;
+    }
+
+    .hero-card-footer {
+      font-size: 11px;
+      color: var(--cinza-aco);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .hero-card-tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(0,224,255,0.4);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,224,255,0.4), transparent 65%);
+      top: -40px;
+      right: -20px;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    section {
+      margin-top: 36px;
+    }
+
+    .section-heading {
+      font-size: 18px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--cinza-aco);
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--ciano);
+      margin-bottom: 6px;
+    }
+
+    /* Serviços / Pacotes */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(5, 16, 27, 0.95);
+      border-radius: var(--radius);
+      padding: 16px 14px 18px;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .card.featured {
+      border-color: rgba(0,224,255,0.6);
+      box-shadow: 0 0 20px rgba(0,224,255,0.18);
+      position: relative;
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(0,224,255,0.12);
+      color: var(--ciano);
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--cinza-aco);
+      margin-bottom: 10px;
+      min-height: 34px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .price span {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--cinza-aco);
+      margin-left: 4px;
+    }
+
+    .card-list {
+      list-style: none;
+      font-size: 12px;
+      margin-bottom: 10px;
+      color: var(--branco);
+    }
+
+    .card-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+
+    .card-list li::before {
+      content: "✓";
+      color: var(--ciano);
+      margin-top: 1px;
+      font-size: 11px;
+    }
+
+    .card-cta {
+      margin-top: 8px;
+    }
+
+    .btn-outline {
+      width: 100%;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: transparent;
+      color: var(--branco);
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--ciano);
+    }
+
+    /* Prova social */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .testimonial {
+      background: rgba(5, 14, 25, 0.95);
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.04);
+      font-size: 11px;
+      color: var(--cinza-aco);
+      position: relative;
+    }
+
+    .testimonial span.name {
+      display: block;
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--branco);
+      font-weight: 500;
+    }
+
+    .testimonial span.tag {
+      font-size: 10px;
+      color: var(--cinza-aco);
+    }
+
+    .quote-mark {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 18px;
+      color: rgba(255,255,255,0.12);
+    }
+
+    /* Metodologia */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .step {
+      background: rgba(4, 15, 26, 0.96);
+      border-radius: var(--radius);
+      padding: 10px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .step-number {
+      font-size: 11px;
+      color: var(--ciano);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 4px;
+    }
+
+    .step-title {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .step-text {
+      font-size: 11px;
+      color: var(--cinza-aco);
+    }
+
+    /* Garantias */
+    .guarantees {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .guarantee-pill {
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(4, 14, 24, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .guarantee-pill span.icon {
+      font-size: 14px;
+    }
+
+    /* FAQ */
+    .faq {
+      margin-top: 10px;
+    }
+
+    .faq-item {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 10px 0;
+    }
+
+    .faq-q {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .faq-a {
+      font-size: 12px;
+      color: var(--cinza-aco);
+      margin-top: 4px;
+    }
+
+    /* CTA final */
+    .final-cta {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .final-cta-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .final-cta-text {
+      font-size: 13px;
+      color: var(--cinza-aco);
+      margin-bottom: 14px;
+    }
+
+    .final-cta-note {
+      font-size: 11px;
+      color: var(--cinza-aco);
+      margin-top: 8px;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 10px;
+      color: var(--cinza-aco);
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      .grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .testimonials {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .header-cta a {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-cta-group {
+        flex-direction: column;
+      }
+
+      .btn-secondary,
+      .btn-primary {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .steps {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <div class="logo-icon">
+          <img src="image.semfundo.png" alt="Detetive Digital Brasil">
+        </div>
+        <div class="logo-text">
+          <span>Detetive Digital Brasil</span>
+          <span>Inteligência e investigação online</span>
+        </div>
+      </div>
+      <div class="header-cta">
+        <a href="https://wa.me/SEUNUMERO?text=Quero+investigar+um+caso+digital" target="_blank" rel="noopener noreferrer">
+          <span class="icon">📲</span>
+          <span>Chamar no WhatsApp</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <div class="hero-kicker">Investigação digital profissional</div>
+        <h1 class="hero-title">
+          Descubra a <span class="highlight">verdade por trás</span> de golpes, perfis falsos e números suspeitos.
+        </h1>
+        <p class="hero-sub">
+          Uso técnicas de inteligência digital (OSINT) para analisar perfis, anúncios, números e suspeitas online — de forma
+          sigilosa, rápida e objetiva. Você recebe um relatório claro: é confiável ou é golpe.
+        </p>
+
+        <div class="hero-badges">
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Investigação 100% online e sigilosa
+          </div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Ideal para vítimas ou suspeita de golpes
+          </div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            Relatórios em linguagem simples
+          </div>
+        </div>
+
+        <div class="hero-cta-group">
+          <a class="btn-primary" href="https://wa.me/SEUNUMERO?text=Quero+investigar+um+caso+digital" target="_blank" rel="noopener noreferrer">
+            <span class="icon">🕵️‍♂️</span>
+            <span>Quero analisar um caso agora</span>
+          </a>
+          <a class="btn-secondary" href="#servicos">
+            <span>Ver serviços e valores</span>
+          </a>
+        </div>
+
+        <p class="hero-note">
+          <span>Sigilo total:</span> nenhuma informação é exposta. Você fala direto comigo, sem intermediários.
+        </p>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-glow"></div>
+        <div class="hero-card-title">Exemplo de análise</div>
+        <div class="hero-card-main">Golpe de marketplace evitado</div>
+        <div class="hero-card-sub">
+          Anúncio de celular com preço “bom demais”. A investigação apontou fotos roubadas, número VoIP e histórico de denúncias.
+        </div>
+        <ul class="hero-list">
+          <li>Verificação de fotos e anúncios em outros sites</li>
+          <li>Análise do número de contato e comportamento</li>
+          <li>Relatório indicando alto risco de golpe</li>
+        </ul>
+        <div class="hero-card-footer">
+          <span>Resultado: cliente não enviou o dinheiro e evitou o prejuízo.</span>
+          <span class="hero-card-tag">caso real · dados anonimizados</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS / PACOTES -->
+    <section id="servicos">
+      <div class="pill">Serviços</div>
+      <h2 class="section-heading">O que eu posso investigar para você</h2>
+      <p class="section-sub">
+        Atuo com investigação digital de fontes abertas, sem invasão de dispositivos, para te ajudar a tomar decisão com
+        segurança antes de enviar dinheiro, dados ou confiança.
+      </p>
+
+      <div class="grid">
+        <!-- PACOTE BÁSICO -->
+        <div class="card">
+          <div class="card-title">Pacote Básico</div>
+          <div class="card-sub">Análise inicial de perfil, número ou anúncio suspeito.</div>
+          <div class="price">R$ 149<span>/ análise</span></div>
+          <ul class="card-list">
+            <li>Verificação de sinais claros de golpe</li>
+            <li>Análise de perfil ou anúncio específico</li>
+            <li>Resposta direta: “é confiável?”</li>
+            <li>Orientações simples sobre próximos passos</li>
+          </ul>
+          <div class="card-cta">
+            <a class="btn-outline" href="https://wa.me/SEUNUMERO?text=Quero+o+Pacote+Básico" target="_blank" rel="noopener noreferrer">
+              Solicitar Pacote Básico
+            </a>
+          </div>
+        </div>
+
+        <!-- PACOTE INTERMEDIÁRIO -->
+        <div class="card featured">
+          <div class="card-badge">Mais contratado</div>
+          <div class="card-title">Pacote Intermediário</div>
+          <div class="card-sub">Investigação de possível golpe ou fraude com mais profundidade.</div>
+          <div class="price">R$ 297<span>/ caso</span></div>
+          <ul class="card-list">
+            <li>Análise detalhada de perfis, números e conexões</li>
+            <li>Verificação de histórico suspeito e denúncias</li>
+            <li>Resumo do padrão de comportamento do suspeito</li>
+            <li>Relatório em PDF em linguagem clara</li>
+          </ul>
+          <div class="card-cta">
+            <a class="btn-outline" href="https://wa.me/SEUNUMERO?text=Quero+o+Pacote+Intermediário" target="_blank" rel="noopener noreferrer">
+              Solicitar Pacote Intermediário
+            </a>
+          </div>
+        </div>
+
+        <!-- PACOTE PREMIUM -->
+        <div class="card">
+          <div class="card-title">Pacote Premium</div>
+          <div class="card-sub">Dossiê completo para casos mais sensíveis ou recorrentes.</div>
+          <div class="price">R$ 497<span>/ dossiê</span></div>
+          <ul class="card-list">
+            <li>Mapeamento avançado de conexões digitais</li>
+            <li>Histórico detalhado de possíveis golpes relacionados</li>
+            <li>Dossiê organizado para eventual suporte jurídico</li>
+            <li>Orientações estratégicas para próximos passos</li>
+          </ul>
+          <div class="card-cta">
+            <a class="btn-outline" href="https://wa.me/SEUNUMERO?text=Quero+o+Pacote+Premium" target="_blank" rel="noopener noreferrer">
+              Solicitar Pacote Premium
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROVA SOCIAL -->
+    <section>
+      <div class="pill">Depoimentos</div>
+      <h2 class="section-heading">Relatos de clientes (dados anonimizados)</h2>
+      <p class="section-sub">
+        Para preservar a identidade de quem já investigou casos, os nomes abaixo são ocultos, mas as situações são reais.
+      </p>
+
+      <div class="testimonials">
+        <div class="testimonial">
+          <div class="quote-mark">“</div>
+          “Eu ia mandar o dinheiro do aluguel e resolvi pedir ajuda antes. A análise mostrou que as fotos eram roubadas
+          de outro anúncio. Evitei um golpe grande.”
+          <span class="name">Cliente A.</span>
+          <span class="tag">Anúncio de aluguel</span>
+        </div>
+
+        <div class="testimonial">
+          <div class="quote-mark">“</div>
+          “Recebia mensagens de um número insistindo em 'atualização de cadastro bancário'. Foi confirmado que era golpe.
+          Bloqueei e orientei minha família.”
+          <span class="name">Cliente B.</span>
+          <span class="tag">Número suspeito</span>
+        </div>
+
+        <div class="testimonial">
+          <div class="quote-mark">“</div>
+          “Tinha dúvida se o perfil era verdadeiro. A investigação mostrou que as fotos eram de um modelo estrangeiro.
+          Bloqueei na hora.”
+          <span class="name">Cliente C.</span>
+          <span class="tag">Perfil falso</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- METODOLOGIA -->
+    <section>
+      <div class="pill">Como funciona</div>
+      <h2 class="section-heading">Passo a passo da sua investigação</h2>
+      <p class="section-sub">
+        Tudo é feito de forma online, usando apenas informações disponíveis na internet e bancos de dados públicos
+        (sem invasão de contas, celulares ou computadores).
+      </p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">01 · contato</div>
+          <div class="step-title">Você explica o caso</div>
+          <div class="step-text">
+            Você me envia o que tem: prints, números, links, perfis ou anúncios. Analisamos se o caso é viável e qual pacote faz sentido.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">02 · investigação</div>
+          <div class="step-title">Análise digital</div>
+          <div class="step-text">
+            Realizo a investigação usando técnicas de inteligência de fontes abertas (OSINT), cruzando dados e padrões de comportamento.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">03 · relatório</div>
+          <div class="step-title">Entregue em linguagem simples</div>
+          <div class="step-text">
+            Você recebe um resumo claro: o que encontrei, quais os riscos e uma conclusão objetiva sobre confiabilidade.
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">04 · próximos passos</div>
+          <div class="step-title">Orientações finais</div>
+          <div class="step-text">
+            Indico cuidados, como se proteger a partir de agora e, em casos mais graves, qual tipo de registro ou apoio jurídico pode ser buscado.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GARANTIAS -->
+    <section>
+      <div class="pill">Compromisso</div>
+      <h2 class="section-heading">Segurança, sigilo e transparência</h2>
+      <p class="section-sub">
+        Seu caso é tratado com seriedade, discrição e responsabilidade. Meu objetivo é entregar clareza para você decidir com segurança.
+      </p>
+
+      <div class="guarantees">
+        <div class="guarantee-pill">
+          <span class="icon">🔒</span>
+          <span>100% sigiloso – nenhum dado é compartilhado.</span>
+        </div>
+        <div class="guarantee-pill">
+          <span class="icon">⚡</span>
+          <span>Entrega rápida – análise em prazo combinado.</span>
+        </div>
+        <div class="guarantee-pill">
+          <span class="icon">📑</span>
+          <span>Relatórios objetivos e sem linguagem complicada.</span>
+        </div>
+        <div class="guarantee-pill">
+          <span class="icon">⚖️</span>
+          <span>Atuação ética e dentro dos limites legais.</span>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="faq">
+        <div class="faq-item">
+          <div class="faq-q">Você invade contas, celulares ou computadores?</div>
+          <div class="faq-a">
+            Não. A investigação é feita apenas com dados públicos ou vazamentos já existentes na internet. Não há invasão, quebra de sigilo
+            ou qualquer prática ilegal.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Você garante que o golpista será preso?</div>
+          <div class="faq-a">
+            Não posso prometer isso. O que entrego é um relatório que ajuda você a se proteger melhor e, se desejar, levar o caso às
+            autoridades com mais informação em mãos.
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Quanto tempo leva para receber o resultado?</div>
+          <div class="faq-a">
+            Depende da complexidade do caso, mas em muitos atendimentos simples a análise inicial é feita em poucas horas após a confirmação do pagamento.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="final-cta">
+      <div class="final-cta-title">Quer evitar cair em golpe ou confirmar uma suspeita?</div>
+      <div class="final-cta-text">
+        Me envie seu caso pelo WhatsApp. Analiso o cenário, digo o que é possível fazer e qual pacote faz mais sentido.  
+        Só então você decide se quer seguir.
+      </div>
+      <a class="btn-primary" href="https://wa.me/SEUNUMERO?text=Quero+avaliar+um+caso+de+golpe+ou+suspeita" target="_blank" rel="noopener noreferrer">
+        <span class="icon">📲</span>
+        <span>Falar no WhatsApp agora</span>
+      </a>
+      <div class="final-cta-note">
+        Atendimento por ordem de chegada. Em situações urgentes, escreva na primeira mensagem: <strong>“URGENTE – possível golpe”</strong>.
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Detetive Digital Brasil · Investigação Digital Profissional (OSINT)
+    </footer>
+  </div>
+
+  <script>
+    // Atualiza ano automaticamente
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
